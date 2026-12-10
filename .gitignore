@@ -1,0 +1,32 @@
+# Dependências e build
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+
+# Ambiente
+.env
+.env.*
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+*.log
+
+# Editores e sistema
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Arquivos e cópias locais
+*.zip
+*.bak
+
+# Material das aulas, caso seja copiado para aqui por engano
+Enunciado/
+Materia/
+MateriaG/
+fichas/
