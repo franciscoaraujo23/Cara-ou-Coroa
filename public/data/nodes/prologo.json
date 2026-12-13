@@ -1,0 +1,463 @@
+{
+  "_nota": "Prólogo completo (D-10, Design §D-10/D-11). As reações das vozes depois de cada escolha (reaction) são rascunho, não estão no documento de design. Os textos marcados com _rascunho também não estão no documento de design e foram escritos para o prólogo se jogar de ponta a ponta. Os momentos sorteados entre os 18 e os 22 (D-23) ainda não entram.",
+  "nodes": [
+    {
+      "nodeId": "PRO_01",
+      "type": "escolha",
+      "chapter": 0,
+      "title": "O verão",
+      "timeScale": "ano",
+      "advance": null,
+      "text": "Acabaram as aulas. Tens três meses pela frente e o café da esquina anda à procura de alguém para o verão.",
+      "voices": [
+        { "voice": "pais", "text": "Um verão a trabalhar ensina mais do que parece. E o dinheiro é teu." },
+        { "voice": "rui", "text": "Trabalhar nas férias? Bora mas é para a praia, este é o último verão antes de tudo ficar sério." },
+        {
+          "voice": "interior",
+          "byPersonality": {
+            "social": "Os teus amigos vão estar todos juntos...",
+            "caseiro": "Tinhas planos para finalmente acabar aquele jogo...",
+            "seguro": "Dava jeito ter algum dinheiro de lado."
+          }
+        }
+      ],
+      "learnMore": { "topic": "O que é rendimento ativo (trocar tempo por dinheiro)" },
+      "choices": [
+        {
+          "id": "verao_inteiro",
+          "label": "Trabalhar o verão inteiro",
+          "reaction": { "voice": "rui", "text": "A sério? Então vou eu à praia e mando-te fotos." },
+          "voice": "pais",
+          "nextNode": "PRO_02",
+          "effects": { "conta": 500, "wellbeing": -4, "wbType": "social" },
+          "setFlags": ["trabalhou_verao"],
+          "feedback": "Juntaste 500 €, mas o verão passou a correr e viste pouco os teus amigos. Não há uma resposta única para isto: tempo e dinheiro trocam-se um pelo outro a vida toda. A seguir, decides o que fazer com o que tens.",
+          "_rascunho": "feedback"
+        },
+        {
+          "id": "so_julho",
+          "label": "Trabalhar só em julho e aproveitar agosto",
+          "reaction": { "voice": "rui", "text": "Agosto é nosso! Já estou a ver os comboios para a praia." },
+          "voice": "interior",
+          "nextNode": "PRO_02",
+          "effects": { "conta": 250, "wellbeing": 2, "wbType": "social" },
+          "feedback": "Juntaste 250 € e ainda tiveste um mês só para ti. Não há uma resposta única para isto: tempo e dinheiro trocam-se um pelo outro a vida toda. A seguir, decides o que fazer com o que tens."
+        },
+        {
+          "id": "verao_livre",
+          "label": "Verão livre com o Rui",
+          "reaction": { "voice": "pais", "text": "Está bem. Só não venhas depois pedir dinheiro para tudo." },
+          "voice": "rui",
+          "nextNode": "PRO_02",
+          "effects": { "wellbeing": 6, "wbType": "social" },
+          "feedback": "Foi um verão para lembrar, mas a carteira ficou igual. Não há uma resposta única para isto: tempo e dinheiro trocam-se um pelo outro a vida toda. A seguir, decides o que fazer com o que tens.",
+          "_rascunho": "feedback"
+        }
+      ]
+    },
+    {
+      "nodeId": "PRO_02",
+      "type": "alocacao",
+      "chapter": 0,
+      "title": "O que fazer com o dinheiro",
+      "timeScale": "ano",
+      "advance": { "months": 12 },
+      "text": "Entre o verão e a semanada ({{semanada}} € por mês), tens {{conta}} €. Como queres dividir?",
+      "voices": [
+        { "voice": "pais", "text": "Guarda pelo menos metade. Nunca se sabe." },
+        { "voice": "rui", "text": "Há um concerto em outubro. Eu já comprei bilhete, só falta o teu." }
+      ],
+      "learnMore": { "topic": "Porque é que se guarda antes de se precisar" },
+      "allocation": {
+        "buckets": [
+          { "id": "gastar", "label": "Gastar já", "destino": "gasto" },
+          { "id": "poupar", "label": "Guardar", "destino": "fundoEmergencia" }
+        ],
+        "default": { "gastar": 50, "poupar": 50 },
+        "setsPlan": true,
+        "spendWellbeingPer100": 2,
+        "_spendWellbeingPer100": "provisório: a D-10 diz que gastar dá bem-estar, sem fixar quanto",
+        "rules": [
+          { "if": { "bucket": "poupar", "min": 30 }, "effects": { "literacy": 2 } }
+        ]
+      },
+      "choices": [
+        {
+          "id": "dividir",
+          "label": "Confirmar a divisão",
+          "nextNode": "PRO_03",
+          "feedback": "Guardaste {{ultimoPoupado}} €. Ainda não rende nada, mas a seguir vais perceber para que serve ter alguma coisa de lado. A semanada passa a dividir-se assim todos os meses."
+        }
+      ]
+    },
+    {
+      "nodeId": "PRO_03",
+      "type": "evento",
+      "chapter": 0,
+      "title": "O ecrã partido",
+      "timeScale": "ano",
+      "advance": { "months": 12 },
+      "probability": 1,
+      "text": "O telemóvel caiu-te da mão. Ecrã todo partido. Arranjar custa 120 €. Na loja, dizem-te que um novo sai por 15 € por mês, '0% de juros'.",
+      "voices": [
+        {
+          "voice": "pais",
+          "byContext": {
+            "alto": "Nós pagamos, não te preocupes.",
+            "medio": "Pagamos metade, o resto é contigo.",
+            "baixo": "Este mês não dá, {{g:filho|filha}}. Vê o que consegues."
+          }
+        },
+        { "voice": "rui", "text": "Aproveita e pede o novo. 15 € por mês não é nada." }
+      ],
+      "learnMore": { "topic": "Custo total de uma compra a prestações. Para que serve um fundo de emergência" },
+      "choices": [
+        {
+          "id": "pagar_arranjo",
+          "label": "Pagar o arranjo com o que guardei",
+          "reaction": { "voice": "pais", "text": "Pagaste tu? Gostamos de ver." },
+          "voice": "interior",
+          "requires": { "min": { "disponivel": 120 } },
+          "nextNode": "PRO_04",
+          "effects": { "pagar": 120, "literacy": 3 },
+          "feedback": "Pagaste do teu bolso e o assunto ficou resolvido no mesmo dia. É para isto que serve ter dinheiro de lado: quando algo corre mal, não tens de pedir nem de ficar a dever. A isto chama-se fundo de emergência.",
+          "_rascunho": "feedback"
+        },
+        {
+          "id": "pedir_pais",
+          "label": "Pedir ajuda aos pais",
+          "reaction": { "voice": "pais", "text": "Desta vez ajudamos. Mas começa a guardar para estas coisas." },
+          "voice": "pais",
+          "excludes": { "context": ["baixo"] },
+          "nextNode": "PRO_04",
+          "effects": { "pagar": { "byContext": { "alto": 0, "medio": 60 } }, "wellbeing": -2, "wbType": "seguranca" },
+          "feedback": "Os teus pais ajudaram, e ainda bem. Mas um dia a rede de segurança vais ter de ser tu. Ter algum dinheiro guardado é o que te deixa resolver isto sem ajuda.",
+          "_rascunho": "feedback"
+        },
+        {
+          "id": "prestacoes",
+          "label": "Telemóvel novo a prestações",
+          "reaction": { "voice": "rui", "text": "Boa! Agora somos dois com o modelo novo." },
+          "voice": "rui",
+          "nextNode": "PRO_04",
+          "effects": {
+            "addExpense": { "id": "prestacao_telemovel", "label": "Prestação do telemóvel", "amount": 15, "months": 24, "kind": "prestacao" },
+            "wellbeing": 4,
+            "wbType": "conforto",
+            "literacy": -3
+          },
+          "setFlags": ["credito_loja"],
+          "feedback": "Ficaste com um telemóvel novo, mas também com 24 meses de prestação. O '0% de juros' muitas vezes esconde custos no preço ou num seguro obrigatório. Daqui a nada vais sentir esses 15 € todos os meses."
+        },
+        {
+          "id": "ecra_partido",
+          "label": "Andar com o ecrã partido",
+          "reaction": { "voice": "rui", "text": "{{g:Mano|Mana}}, não consigo ler nada do que me mandas com esse ecrã." },
+          "nextNode": "PRO_04",
+          "effects": { "wellbeing": -3, "wbType": "conforto" },
+          "feedback": "Não gastaste nada, mas cada mensagem é um exercício de paciência. Às vezes adiar é a escolha certa, outras vezes só empurra o problema.",
+          "_rascunho": "feedback"
+        }
+      ]
+    },
+    {
+      "nodeId": "PRO_04",
+      "type": "escolha",
+      "chapter": 0,
+      "title": "E agora?",
+      "timeScale": "ano",
+      "advance": { "months": 12 },
+      "text": "Acabaste o secundário. Entraste na universidade, mas também te ofereceram um contrato a tempo inteiro numa loja de eletrónica.",
+      "voices": [
+        {
+          "voice": "pais",
+          "byContext": {
+            "alto": "A universidade nem se discute.",
+            "medio": "Estudar abre portas, mas a decisão é tua.",
+            "baixo": "Um ordenado agora dava muito jeito cá em casa. Mas se quiseres estudar, damos um jeito."
+          }
+        },
+        { "voice": "rui", "text": "Eu vou trabalhar. Daqui a uns meses já tenho carro, vais ver." },
+        { "voice": "interior", "text": "O que é que tu queres mesmo?" }
+      ],
+      "learnMore": { "topic": "O tempo como recurso" },
+      "choices": [
+        {
+          "id": "universidade",
+          "label": "Ir para a universidade",
+          "reaction": { "voice": "rui", "text": "Universidade, então. Quando eu tiver carro, dou-te boleia para as aulas." },
+          "nextNode": "PRO_05U",
+          "effects": {
+            "set": { "prologuePath": "universidade" },
+            "setIncome": { "type": "apoio", "amount": { "contextRef": "apoioUniversidade" } }
+          },
+          "feedback": "Nenhum destes caminhos ganha ao outro. Quem estuda ganha mais tarde e mais. Quem trabalha começa já e tem mais anos para fazer o dinheiro crescer. O que conta é o que fazes com o que tens."
+        },
+        {
+          "id": "trabalho",
+          "label": "Começar a trabalhar",
+          "reaction": { "voice": "pais", "text": "Se é isso que queres, contamos contigo cá em casa com uma parte do ordenado." },
+          "nextNode": "PRO_05T",
+          "effects": {
+            "set": { "prologuePath": "trabalho", "workStartAge": "idade" },
+            "setIncome": { "type": "salario", "amount": { "ref": "rendimentos.salarioMinimoLiquido" } },
+            "addExpense": [
+              { "id": "contribuicao_casa", "label": "Contribuição para casa", "amount": { "contextRef": "contribuicaoCasa" }, "kind": "essencial", "inflates": true },
+              { "id": "resto_essencial", "label": "Alimentação, transportes e telemóvel", "amount": { "ref": "despesas.restoEssencialComPais" }, "kind": "essencial", "inflates": true }
+            ]
+          },
+          "feedback": "Nenhum destes caminhos ganha ao outro. Quem estuda ganha mais tarde e mais. Quem trabalha começa já e tem mais anos para fazer o dinheiro crescer. O que conta é o que fazes com o que tens."
+        }
+      ]
+    },
+    {
+      "nodeId": "PRO_05U",
+      "type": "escolha",
+      "chapter": 0,
+      "title": "Part-time?",
+      "timeScale": "ano",
+      "advance": { "months": 24 },
+      "text": "Segundo ano de curso. Um restaurante perto da faculdade procura alguém para os fins de semana: cerca de 300 € por mês.",
+      "voices": [
+        { "voice": "pais", "text": "Um dinheirinho teu dá outra liberdade. E aprende-se muito a servir às mesas.", "_rascunho": true },
+        { "voice": "rui", "text": "Fins de semana a trabalhar? Então quando é que sais?", "_rascunho": true },
+        {
+          "voice": "interior",
+          "requires": { "context": ["baixo"] },
+          "text": "Sem part-time, o que há cá em casa quase não chega para nada.",
+          "_rascunho": true
+        }
+      ],
+      "learnMore": { "topic": "Rendimento ativo e o valor do teu tempo" },
+      "choices": [
+        {
+          "id": "fins_de_semana",
+          "label": "Aceitar os fins de semana",
+          "reaction": { "voice": "rui", "text": "Então só nos vemos às sextas à noite? Combinado." },
+          "voice": "pais",
+          "nextNode": "PRO_06U",
+          "effects": { "monthlyIncome": 300, "wellbeing": -5, "wbType": "social" },
+          "setFlags": ["part_time"],
+          "feedback": "Passas a ter 300 € por mês teus, mas os fins de semana deixaram de ser livres. O dinheiro extra divide-se como decidiste aos 16, até mudares o plano.",
+          "_rascunho": "feedback"
+        },
+        {
+          "id": "so_verao",
+          "label": "Só nas férias de verão",
+          "reaction": { "voice": "pais", "text": "Bem pensado. Durante o ano, o curso primeiro." },
+          "voice": "interior",
+          "nextNode": "PRO_06U",
+          "effects": { "conta": 1800, "wellbeing": -1, "wbType": "social" },
+          "_conta": "900 € por verão, dois verões (19 e 20 anos)",
+          "feedback": "Dois verões a trabalhar deram 1 800 €, e o resto do ano ficou para o curso e para os amigos.",
+          "_rascunho": "feedback"
+        },
+        {
+          "id": "foco_estudos",
+          "label": "Não, foco nos estudos",
+          "reaction": { "voice": "pais", "text": "Concentra-te. O dinheiro aperta, mas é só uma fase." },
+          "voice": "rui",
+          "nextNode": "PRO_06U",
+          "effects": { "wellbeing": 3, "wbType": "conforto" },
+          "feedback": "Tens mais tempo para estudar e para respirar. O dinheiro fica mais apertado, mas também é um investimento: o curso é o que te vai pagar mais tarde.",
+          "_rascunho": "feedback"
+        }
+      ]
+    },
+    {
+      "nodeId": "PRO_05T",
+      "type": "escolha",
+      "chapter": 0,
+      "title": "O primeiro ordenado",
+      "timeScale": "ano",
+      "advance": { "months": 24 },
+      "text": "Já levas um ano a trabalhar. Entram {{salario}} € por mês e, depois das despesas fixas ({{despesas}} €), sobram {{sobra}} €. Como é que guardas?",
+      "voices": [
+        { "voice": "pais", "text": "Põe de lado logo no dia em que recebes. O que fica na conta desaparece.", "_rascunho": true },
+        { "voice": "rui", "text": "Somos novos, é agora que se aproveita. Poupar é para quando ganharmos mais.", "_rascunho": true },
+        { "voice": "interior", "text": "No fim do mês nunca sobra tanto como parecia...", "_rascunho": true }
+      ],
+      "learnMore": { "topic": "Paga-te primeiro a ti" },
+      "choices": [
+        {
+          "id": "guardar_primeiro",
+          "label": "Guardar uma parte logo no dia em que recebo",
+          "reaction": { "voice": "pais", "text": "Isso mesmo. Primeiro pagas a ti, depois aos outros." },
+          "voice": "pais",
+          "nextNode": "PRO_06T",
+          "effects": { "setPlan": { "gastar": 80, "poupar": 20 }, "literacy": 4 },
+          "feedback": "Todos os meses, 20% do que sobra vai direto para o lado. Como sai logo, nem dás pela falta. Esta ideia volta quando fizeres o teu plano a sério.",
+          "_rascunho": "feedback"
+        },
+        {
+          "id": "guardar_resto",
+          "label": "Guardar o que sobrar no fim do mês",
+          "reaction": { "voice": "interior", "text": "Vamos ver se este mês sobra alguma coisa..." },
+          "voice": "interior",
+          "nextNode": "PRO_06T",
+          "effects": { "setPlan": { "gastar": 95, "poupar": 5 } },
+          "feedback": "Parecia boa ideia, mas no fim do mês sobra quase sempre pouco: uns 5%. O que fica à mão acaba por se gastar.",
+          "_rascunho": "feedback"
+        },
+        {
+          "id": "aproveitar",
+          "label": "Aproveitar agora, começo a poupar mais tarde",
+          "reaction": { "voice": "rui", "text": "É assim mesmo! Sábado há jantar, contamos contigo." },
+          "voice": "rui",
+          "nextNode": "PRO_06T",
+          "effects": { "setPlan": { "gastar": 100, "poupar": 0 }, "wellbeing": 4, "wbType": "social", "literacy": -2 },
+          "feedback": "Estás a viver bem, mas cada mês sem guardar é tempo que o teu dinheiro não volta a ter. Quem começa cedo leva vantagem, mesmo com pouco.",
+          "_rascunho": "feedback"
+        }
+      ]
+    },
+    {
+      "nodeId": "PRO_06U",
+      "type": "escolha",
+      "chapter": 0,
+      "title": "Último ano",
+      "timeScale": "ano",
+      "advance": { "toAge": 23 },
+      "text": "Último ano de curso. Podes fazer Erasmus no segundo semestre ou um estágio pago no verão.",
+      "textVariants": [
+        {
+          "requires": { "context": ["baixo"] },
+          "text": "Último ano de curso. Podes fazer Erasmus no segundo semestre, com uma bolsa que paga a maior parte, ou um estágio pago no verão."
+        }
+      ],
+      "voices": [
+        { "voice": "pais", "text": "Um estágio pago é dinheiro e é currículo. Pensa bem.", "_rascunho": true },
+        { "voice": "rui", "text": "Erasmus! Seis meses fora, isso não volta.", "_rascunho": true },
+        { "voice": "interior", "text": "Também podias só acabar o curso sem pressas...", "_rascunho": true }
+      ],
+      "choices": [
+        {
+          "id": "erasmus",
+          "label": "Erasmus",
+          "reaction": { "voice": "rui", "text": "Leva-me na mala! E manda fotos todos os dias." },
+          "voice": "rui",
+          "excludes": { "context": ["baixo"] },
+          "nextNode": "PRO_FIM",
+          "effects": { "pagar": 1500, "wellbeing": 10, "wbType": "social" },
+          "setFlags": ["erasmus"],
+          "feedback": "Seis meses fora, gente nova, outra língua. Custou 1 500 € e não há folha de cálculo que diga se valeu a pena. Isso só tu sabes.",
+          "_rascunho": "feedback"
+        },
+        {
+          "id": "erasmus_bolsa",
+          "label": "Erasmus, com bolsa",
+          "reaction": { "voice": "pais", "text": "Com a bolsa, é uma oportunidade que não volta. Vai." },
+          "voice": "rui",
+          "requires": { "context": ["baixo"] },
+          "nextNode": "PRO_FIM",
+          "effects": { "pagar": 600, "wellbeing": 10, "wbType": "social" },
+          "setFlags": ["erasmus"],
+          "_pagar": "custo líquido com a bolsa (provisório)",
+          "feedback": "Com a bolsa, seis meses fora custaram-te 600 €. Valeu a pena? Isso só tu sabes.",
+          "_rascunho": "feedback"
+        },
+        {
+          "id": "estagio",
+          "label": "Estágio pago",
+          "reaction": { "voice": "rui", "text": "Estágio no verão? Mais um verão sem praia." },
+          "voice": "pais",
+          "nextNode": "PRO_FIM",
+          "effects": { "conta": 2100, "wellbeing": -2, "wbType": "social" },
+          "setFlags": ["estagio"],
+          "feedback": "Um verão a trabalhar deu 2 100 € e uma linha no currículo que vai pesar no primeiro emprego.",
+          "_rascunho": "feedback"
+        },
+        {
+          "id": "acabar_calma",
+          "label": "Nenhum dos dois, acabar o curso com calma",
+          "reaction": { "voice": "pais", "text": "Acaba com calma, mas não te esqueças de procurar trabalho." },
+          "voice": "interior",
+          "nextNode": "PRO_FIM",
+          "effects": { "wellbeing": 3, "wbType": "conforto" },
+          "feedback": "Acabaste o curso sem stress. Às vezes, descansar também é uma boa escolha.",
+          "_rascunho": "feedback"
+        }
+      ]
+    },
+    {
+      "nodeId": "PRO_06T",
+      "type": "escolha",
+      "chapter": 0,
+      "title": "Mais horas ou mais formação?",
+      "timeScale": "ano",
+      "advance": { "toAge": 23 },
+      "text": "O teu chefe propõe-te passar a chefe de turno: mais 150 € por mês, mas mais horas. Ao mesmo tempo, há um curso de formação à noite que custa 600 €.",
+      "voices": [
+        { "voice": "pais", "text": "Chefe de turno já é uma subida. Agarra.", "_rascunho": true },
+        { "voice": "rui", "text": "Mais horas e cursos à noite? Assim nunca mais te vejo.", "_rascunho": true },
+        { "voice": "interior", "text": "E se o curso te levar mais longe do que o turno?", "_rascunho": true }
+      ],
+      "learnMore": { "topic": "Investir em ti: formação e rendimento futuro" },
+      "choices": [
+        {
+          "id": "chefe_turno",
+          "label": "Aceitar chefe de turno",
+          "reaction": { "voice": "rui", "text": "Chefe de turno! Já me pagas um jantar, certo?" },
+          "voice": "pais",
+          "nextNode": "PRO_FIM",
+          "effects": { "monthlyIncome": 150, "wellbeing": -4, "wbType": "conforto" },
+          "feedback": "Passas a ganhar mais 150 € por mês, já a partir de agora. O preço são as horas a mais.",
+          "_rascunho": "feedback"
+        },
+        {
+          "id": "formacao",
+          "label": "Fazer o curso",
+          "reaction": { "voice": "pais", "text": "Um curso nunca se perde. Estamos orgulhosos." },
+          "voice": "interior",
+          "nextNode": "PRO_FIM",
+          "effects": { "pagar": 600, "literacy": 2 },
+          "setFlags": ["formacao"],
+          "feedback": "Pagaste 600 € e muitas noites. É dinheiro que não volta já, mas que pode voltar a dobrar quando chegar a próxima promoção.",
+          "_rascunho": "feedback"
+        },
+        {
+          "id": "nenhum",
+          "label": "Nenhum dos dois",
+          "reaction": { "voice": "interior", "text": "Se calhar está bem assim. Por agora." },
+          "voice": "rui",
+          "nextNode": "PRO_FIM",
+          "effects": { "wellbeing": 3, "wbType": "social" },
+          "feedback": "Fica tudo como está, e o tempo livre também. Não há uma resposta única: há fases para crescer e fases para respirar.",
+          "_rascunho": "feedback"
+        }
+      ]
+    },
+    {
+      "nodeId": "PRO_FIM",
+      "type": "convergencia",
+      "chapter": 0,
+      "title": "23 anos",
+      "timeScale": "ano",
+      "advance": null,
+      "onEnter": [
+        {
+          "requires": { "path": ["universidade"] },
+          "effects": { "setIncome": { "type": "salario", "amount": { "ref": "rendimentos.primeiroEmpregoUniversidade" } } }
+        },
+        {
+          "requires": { "path": ["universidade"], "flags": ["estagio"] },
+          "effects": { "monthlyIncome": { "ref": "rendimentos.bonusEstagio" } }
+        },
+        {
+          "requires": { "path": ["trabalho"] },
+          "effects": { "monthlyIncome": { "ref": "rendimentos.promocaoTrabalho" } }
+        },
+        {
+          "requires": { "path": ["trabalho"], "flags": ["formacao"] },
+          "effects": { "monthlyIncome": { "ref": "rendimentos.bonusFormacao" } }
+        }
+      ],
+      "text": "Chegaste aos 23.",
+      "textVariants": [
+        { "requires": { "path": ["universidade"] }, "text": "Acabaste o curso e começas no primeiro emprego: {{salario}} € por mês." },
+        { "requires": { "path": ["trabalho"] }, "text": "Cinco anos depois de começares, {{g:foste promovido|foste promovida}}: {{salario}} € por mês." }
+      ],
+      "nextNode": null
+    }
+  ]
+}

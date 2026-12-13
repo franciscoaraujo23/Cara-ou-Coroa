@@ -1,0 +1,44 @@
+{
+  "_nota": "Capítulo 1 (Design §D-10/D-11). Por agora só tem o C1_01, com o texto do documento de design. O PRO_FIM ainda não liga aqui: só se chega a este nó pelo atalho 'Saltar o prólogo'. A fala da voz interior (lembrar a necessidade de lazer sem dizer o número) ainda não está escrita.",
+  "nodes": [
+    {
+      "nodeId": "C1_01",
+      "type": "alocacao",
+      "chapter": 1,
+      "title": "O plano",
+      "timeScale": "mes",
+      "advance": { "months": 1 },
+      "text": "Pela primeira vez, sobra dinheiro a sério no fim do mês. Entram {{salario}} €, saem {{despesas}} € em despesas fixas (estão todas no separador Conta). Sobram {{sobra}} €. Como queres dividir todos os meses?",
+      "voices": [
+        { "voice": "pais", "text": "Guarda o máximo. Já viste os preços das casas?" },
+        { "voice": "rui", "text": "Trabalhas a semana toda, tens de viver um bocadinho." }
+      ],
+      "learnMore": { "topic": "A regra 50/30/20 como ponto de partida, e não como lei" },
+      "allocation": {
+        "buckets": [
+          { "id": "gastar", "label": "Gastar", "destino": "gasto" },
+          { "id": "poupar", "label": "Poupar", "destino": "fundoEmergencia" }
+        ],
+        "default": { "gastar": 70, "poupar": 30 },
+        "_default": "provisório: o documento de design não fixa a divisão inicial da barra",
+        "setsPlan": true,
+        "onlyPlan": true,
+        "spendWellbeingPer100": 2,
+        "_spendWellbeingPer100": "provisório, igual ao PRO_02",
+        "rules": [
+          { "if": { "bucket": "poupar", "min": 20 }, "effects": { "literacy": 5 } },
+          { "if": { "bucket": "poupar", "min": 10, "max": 19 }, "effects": { "literacy": 2 } },
+          { "if": { "bucket": "poupar", "max": 9 }, "effects": { "literacy": -2 } }
+        ]
+      },
+      "choices": [
+        {
+          "id": "plano",
+          "label": "Confirmar o plano",
+          "nextNode": null,
+          "feedback": "O plano fica ativo e repete-se sozinho todos os meses. Podes mudá-lo quando quiseres no separador Conta."
+        }
+      ]
+    }
+  ]
+}

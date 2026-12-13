@@ -1,0 +1,11 @@
+{
+  "_nota": "Vozes da D-02. Cores da direção E (fundo azul-marinho): os Pais em azul claro, para não se confundirem com o verde das ações. Os textos referem as vozes só pelo id. O estilo diz como a voz aparece no ecrã (o canal dela): conversa, chat, publicacao, balcao, manchete ou pensamento.",
+  "voices": [
+    { "id": "pais", "nome": "Os Pais", "papel": "Pai e Mãe", "canal": "Conversa ao jantar", "iniciais": "PM", "cor": "#9DBBF2", "estilo": "conversa" },
+    { "id": "rui", "nome": "Rui", "papel": "Amigo de infância", "canal": "Chat no telemóvel", "iniciais": "R", "cor": "#E59A6B", "estilo": "chat" },
+    { "id": "leo", "nome": "@leo.lucro", "papel": "Influencer", "canal": "Publicação na rede social", "iniciais": "LL", "cor": "#F08DB8", "estilo": "publicacao" },
+    { "id": "mendes", "nome": "Sr. Mendes", "papel": "Gestor de conta", "canal": "Reunião ao balcão", "iniciais": "SM", "cor": "#E8C468", "estilo": "balcao" },
+    { "id": "diario", "nome": "Diário do Mercado", "papel": "Media", "canal": "Manchetes", "iniciais": "DM", "cor": "#A9B6C6", "estilo": "manchete" },
+    { "id": "interior", "nome": "A tua voz", "papel": "Voz interior", "canal": "Pensamento", "iniciais": "Eu", "cor": "#B9A2F5", "estilo": "pensamento" }
+  ]
+}

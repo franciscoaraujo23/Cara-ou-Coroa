@@ -18,6 +18,15 @@ npm run preview  # pré-visualizar o build
 
 > **Windows:** usa sempre `npm test` e não `npx vitest` diretamente. Se o terminal abrir com a unidade em minúscula (`d:\`), o Vitest carrega módulos duplicados e os testes não correm. O script `scripts/vitest.mjs` corrige o caminho antes de arrancar.
 
+## Deploy
+
+Cada push para `main` corre o workflow `.github/workflows/deploy.yml`: testes, build e publicação no GitHub Pages.
+
+- `https://franciscoaraujo23.github.io/Cara-ou-Coroa/` → página de apresentação (`site/`)
+- `https://franciscoaraujo23.github.io/Cara-ou-Coroa/jogar/` → o jogo
+
+O nome do repositório está numa só constante, `REPO`, em `vite.config.js`.
+
 ## Uso de IA
 
 Parte do código e da documentação foi feita com apoio do Claude Code (Anthropic). O uso está declarado no GDD (Anexo A).

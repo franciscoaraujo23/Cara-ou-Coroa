@@ -1,0 +1,33 @@
+{
+  "_nota": "Os 4 badges de comportamento prometidos no GDD Parte A. Cada um reconhece um comportamento verificável. A lista alargada é a D-03 (por decidir). As condições usam o formato requires / excludes dos nós. Com o conteúdo atual (prólogo + C1_01) só o Fundo Consolidado se consegue; os outros dependem de flags dos caps. 2, 3 e 6.",
+  "badges": [
+    {
+      "id": "fundo_consolidado",
+      "nome": "Fundo Consolidado",
+      "descricao": "Juntaste 3 meses de despesas no fundo de emergência.",
+      "requires": { "min": { "mesesFundo": 3 } }
+    },
+    {
+      "id": "imune_hype",
+      "nome": "Imune ao Hype",
+      "descricao": "Recusaste o esquema dos ganhos rápidos e não cedeste depois.",
+      "requires": { "flags": ["recusou_esquema"] },
+      "excludes": { "flags": ["cedeu_esquema"] },
+      "_condicao": "Design §C2_FIM. A flag cedeu_esquema ainda tem de ser definida no C2_04B."
+    },
+    {
+      "id": "olho_comissoes",
+      "nome": "Olho nas Comissões",
+      "descricao": "Escolheste onde investir a olhar para as comissões.",
+      "requires": { "flags": ["comissoes_baixas"] },
+      "_condicao": "provisória: a flag comissoes_baixas fica para o cap. 3 (D-05)."
+    },
+    {
+      "id": "maos_firmes",
+      "nome": "Mãos Firmes",
+      "descricao": "Aguentaste a queda do mercado sem vender.",
+      "requires": { "flags": ["aguentou_queda"] },
+      "_condicao": "provisória: a flag aguentou_queda fica para o cap. 6."
+    }
+  ]
+}

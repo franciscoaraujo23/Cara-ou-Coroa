@@ -1,0 +1,54 @@
+{
+  "_nota": "Regras do motor (D-01, D-07). Valores marcados como provisórios ainda não foram fixados pelo grupo.",
+  "inicio": {
+    "idadeInicial": 16,
+    "mesDoAnoInicial": 6,
+    "wellbeing": 60,
+    "literacy": 50,
+    "primeiroNo": "PRO_01",
+    "ficheirosNos": ["nodes/prologo.json", "nodes/cap1.json"]
+  },
+  "capitulos": [
+    {
+      "n": 0, "idade": 16, "titulo": "Prólogo", "subtitulo": "Dos 16 aos 23",
+      "objetivo": { "texto": "Junta mais 1000 € no fundo de emergência até aos 23.", "medida": "fundoGanho", "alvo": 1000, "formato": "euros" }
+    },
+    {
+      "n": 1, "idade": 23, "titulo": "Primeiro dinheiro a sobrar", "subtitulo": "23 anos, mês a mês",
+      "objetivo": { "texto": "Define um plano que guarde pelo menos 20% do que sobra.", "medida": "planoPoupar", "alvo": 20, "formato": "percentagem", "depoisDe": "C1_01" }
+    },
+    { "n": 2, "idade": 24, "titulo": "Ganhos rápidos", "subtitulo": "24 anos, semana a semana" },
+    { "n": 3, "idade": 25, "titulo": "Onde investir", "subtitulo": "25 anos" },
+    { "n": 4, "idade": 27, "titulo": "Dinheiro inesperado", "subtitulo": "27 anos" },
+    { "n": 5, "idade": 28, "titulo": "Imprevisto", "subtitulo": "28 anos" },
+    { "n": 6, "idade": 31, "titulo": "Queda do mercado", "subtitulo": "31 anos" },
+    { "n": 7, "idade": 35, "titulo": "Balanço", "subtitulo": "35 anos" }
+  ],
+  "_capitulos": "Idade em que começa cada capítulo e o título (tabela da D-01; 0 = prólogo). Os caps. 4 e 5 são aproximados (~27–28 e ~28–30). Os objetivos são provisórios (ainda por rever): só o prólogo e o cap. 1 têm um, porque são os únicos com conteúdo. medida: fundoGanho (fundo atual menos o do início da partida), mesesFundo ou planoPoupar (% do plano mensal para poupar). depoisDe: o objetivo só conta depois da decisão nesse nó (o plano que vem do prólogo não conta para o cap. 1).",
+  "desbloqueios": {
+    "fundo": { "nome": "Fundo de emergência", "quando": [{ "min": { "fundoEmergencia": 1 } }] },
+    "investimentos": { "nome": "Investimentos", "quando": [{ "min": { "capitulo": 3 } }, { "min": { "investimentos": 1 } }] },
+    "patrimonio": { "nome": "Património", "quando": [{ "min": { "capitulo": 1 } }, { "min": { "divida": 1 } }] },
+    "forum": { "nome": "Fórum", "quando": [{ "min": { "decisoes": 1 } }] }
+  },
+  "_desbloqueios": "A interface vai aparecendo com a história (narrar pela interface, D-02). Cada elemento aparece quando cumpre UMA das condições de 'quando' e depois não volta a desaparecer. Conta, bem-estar e literacia estão sempre à vista.",
+  "limites": {
+    "wellbeing": { "min": 0, "max": 100 },
+    "literacy": { "min": 0, "max": 100 }
+  },
+  "personalidades": {
+    "social":  { "label": "Social", "descricao": "Gostas de estar com os outros. Sair e fazer programas com amigos é o que te faz sentir bem.",  "multiplicadores": { "social": 1.5, "conforto": 0.8, "seguranca": 0.7 }, "necessidadeLazer": 35, "tipoGasto": "social" },
+    "caseiro": { "label": "Caseiro", "descricao": "Gostas do teu espaço. O conforto e as coisas para casa contam mais do que sair.", "multiplicadores": { "social": 0.7, "conforto": 1.5, "seguranca": 1.0 }, "necessidadeLazer": 25, "tipoGasto": "conforto" },
+    "seguro":  { "label": "Seguro", "descricao": "Gostas de ter tudo controlado. Saber que tens dinheiro de lado dá-te paz.",  "multiplicadores": { "social": 0.8, "conforto": 1.0, "seguranca": 1.5 }, "necessidadeLazer": 15, "tipoGasto": "seguranca" }
+  },
+  "derivaBemEstar": {
+    "descidaPor10ppAbaixo": 1,
+    "subidaAcima": 0.5,
+    "tetoSubida": 75,
+    "_tetoSubida": "provisório: a D-07 diz 'com teto' sem fixar o valor"
+  },
+  "stress": {
+    "taxaEsforcoLimite": 0.35,
+    "penalizacaoMensal": 2
+  }
+}
