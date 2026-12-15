@@ -18,6 +18,13 @@ npm run preview  # pré-visualizar o build
 
 > **Windows:** usa sempre `npm test` e não `npx vitest` diretamente. Se o terminal abrir com a unidade em minúscula (`d:\`), o Vitest carrega módulos duplicados e os testes não correm. O script `scripts/vitest.mjs` corrige o caminho antes de arrancar.
 
+## Decisões técnicas
+
+- **Vue 3 com Options API**, Pinia com Options Stores e `mapStores`, como nas aulas.
+- **Dados em JSON dentro de `public/data/`**, carregados com `fetch` através de `src/api/api.js`. Os caminhos partem de `import.meta.env.BASE_URL`, para funcionarem no GitHub Pages. Não se usa o JSON Server porque não corre no GitHub Pages.
+- **Valores do jogo só nos JSON**, nunca no código. As personagens são referidas por id (os nomes vivem em `voices.json`).
+- **Persistência** com `pinia-plugin-persistedstate` (a partida continua depois de fechar o browser).
+
 ## Deploy
 
 Cada push para `main` corre o workflow `.github/workflows/deploy.yml`: testes, build e publicação no GitHub Pages.
