@@ -41,6 +41,14 @@ describe('arranque', () => {
     expect(() => player.setCharacter({ name: 'Ana', sex: 'feminino', personality: 'aventureiro', familyContext: 'alto' })).toThrow('personalidade')
   })
 
+  it('escolhe o retrato da personagem pelo sexo', () => {
+    const player = usePlayerStore()
+    player.setCharacter({ name: 'Ana', sex: 'feminino', personality: 'social', familyContext: 'alto' })
+    expect(player.playerPortrait).toBe('jogadora')
+    player.setCharacter({ name: 'Rui', sex: 'masculino', personality: 'social', familyContext: 'alto' })
+    expect(player.playerPortrait).toBe('jogador')
+  })
+
   it('começa aos 16, no primeiro nó, com os valores do rules.json', () => {
     const { game, finance } = novaPartida({ familyContext: 'alto' })
     expect(game.age).toBe(16)

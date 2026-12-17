@@ -1,0 +1,344 @@
+/* Estilo global. Todas as decisões visuais vivem nestas variáveis:
+   trocar a direção visual = trocar este bloco, sem mexer nos componentes (D-13).
+   Direção V4 "Noite na cidade" (canvas "Cara ou Coroa: versão retro", 2026-12-14):
+   azul-noite profundo, dourado de moeda como única cor de ação, Bricolage Grotesque nos títulos
+   e números, Inter no texto. Cartões grandes e arredondados, chips em pílula, avatares ilustrados. */
+:root {
+  color-scheme: dark;
+
+  /* Cores: fundo e superfícies */
+  --cor-fundo: #0e1020;
+  --cor-fundo-brilho: #1a1e44; /* luz suave no topo das páginas */
+  --cor-painel: #121428; /* barras fixas (topo, separadores) */
+  --cor-superficie: #171a2e; /* cartões */
+  --cor-superficie-2: #20243c; /* hover, chips, trilhos */
+  --cor-superficie-funda: #0f1226; /* caixas dentro de cartões */
+  --cor-vidro: rgba(255, 255, 255, 0.06); /* botões secundários e chips */
+  --cor-borda: rgba(255, 255, 255, 0.08);
+  --cor-borda-forte: rgba(255, 255, 255, 0.16);
+
+  /* Cores: texto */
+  --cor-texto: #eef0ff;
+  --cor-texto-corpo: #c9cbe6; /* texto corrido da cena */
+  --cor-texto-citacao: #dfe1f5;
+  --cor-texto-suave: #9aa0c3;
+  --cor-texto-desativado: #7b81a6;
+
+  /* Cores: ação e estados */
+  --cor-destaque: #ffc547; /* dourado da moeda */
+  --cor-destaque-forte: #ffd370; /* hover */
+  --cor-destaque-escuro: #e0a21c; /* rebordo da moeda */
+  --cor-destaque-texto: #1a1305; /* texto sobre o dourado */
+  --cor-destaque-suave: rgba(255, 197, 71, 0.1);
+  --cor-destaque-apagado: rgba(255, 197, 71, 0.4); /* segmento meio cheio */
+  --cor-brilho-destaque: 0 10px 24px -8px rgba(255, 197, 71, 0.55);
+  --cor-positivo: #6ee7b7;
+  --cor-positivo-forte: #34d399;
+  --cor-negativo: #ff8f9a;
+  --cor-negativo-forte: #ff6b7a;
+  --cor-negativo-suave: rgba(255, 107, 122, 0.1);
+  --cor-aviso: #ff9a4d;
+  --cor-info: #5aa9ff; /* fundo de emergência, escudo */
+  --cor-info-texto: #8fc4ff;
+  --cor-info-suave: rgba(90, 169, 255, 0.08);
+  --cor-bemestar: #ff6b7a;
+  --cor-literacia: #34d399;
+  --cor-roxo: #a78bfa;
+  --cor-foco: #ffc547;
+
+  /* Escala temporal (D-01): a cor da linha do tempo narra o ritmo */
+  --cor-escala-ano: #34d399;
+  --cor-escala-mes: #ffc547;
+  --cor-escala-semana: #ff6b7a;
+
+  /* Cidade à noite (cenário do Início e palco da cena) */
+  --cor-predio: #221d46;
+  --cor-predio-alt: #1b1838;
+  --cor-predio-fundo: #2a2150;
+
+  /* Tipografia */
+  --fonte-base: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-titulos: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --fonte-rotulo: var(--fonte-base);
+  --texto-xxs: 0.75rem;
+  --texto-xs: 0.8125rem;
+  --texto-s: 0.9375rem;
+  --texto-m: 1rem;
+  --texto-l: 1.375rem;
+  --texto-xl: 2rem;
+  --texto-cena: clamp(2.25rem, 1.6rem + 2vw, 3.25rem); /* título da cena */
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-forte: 600;
+  --peso-titulo: 800;
+  --altura-linha: 1.55;
+  --espaco-letras: 0.08em; /* rótulos em maiúsculas */
+  --espaco-letras-largo: 0.08em;
+  --espaco-letras-titulo: -0.02em;
+
+  /* Espaçamentos */
+  --espaco-1: 0.25rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 0.75rem;
+  --espaco-4: 1rem;
+  --espaco-5: 1.5rem;
+  --espaco-6: 2rem;
+  --espaco-7: 3rem;
+
+  /* Formas */
+  --raio: 20px;
+  --raio-m: 16px;
+  --raio-s: 14px;
+  --raio-xs: 8px;
+  --raio-total: 999px;
+  --sombra: 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+  --borda: 1px solid var(--cor-borda);
+
+  /* Acessibilidade e layout */
+  --toque-min: 48px;
+  --largura-conteudo: 46rem;
+  --largura-lateral: 19rem;
+  --largura-painel-lado: 18rem; /* coluna de painéis do ecrã Início */
+  --largura-pagina: 92rem;
+  --altura-barra: 76px;
+  --altura-separadores: 60px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--cor-fundo);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(1200px 700px at 50% -10%, var(--cor-fundo-brilho) 0%, var(--cor-fundo) 70%) no-repeat;
+  color: var(--cor-texto);
+  font-family: var(--fonte-base);
+  font-size: var(--texto-m);
+  line-height: var(--altura-linha);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulos);
+  font-weight: var(--peso-titulo);
+  line-height: 1.1;
+  letter-spacing: var(--espaco-letras-titulo);
+  margin: 0 0 var(--espaco-3);
+}
+
+p {
+  margin: 0 0 var(--espaco-3);
+}
+
+a {
+  color: var(--cor-destaque);
+}
+
+a:hover {
+  color: var(--cor-destaque-forte);
+}
+
+::selection {
+  background: var(--cor-destaque);
+  color: var(--cor-destaque-texto);
+}
+
+/* Foco sempre visível para quem navega com o teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 3px;
+}
+
+/* Rótulo pequeno em maiúsculas (indicadores, secções, separadores) */
+.rotulo {
+  font-family: var(--fonte-rotulo);
+  font-size: var(--texto-xxs);
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--espaco-letras);
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+/* Botões base: dourado com brilho, cantos de 14px */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-3);
+  min-height: 56px;
+  padding: 0 26px;
+  border: 1px solid var(--cor-destaque);
+  border-radius: var(--raio-s);
+  background: var(--cor-destaque);
+  color: var(--cor-destaque-texto);
+  font-family: var(--fonte-base);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--cor-brilho-destaque);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.botao:hover:not(:disabled) {
+  background: var(--cor-destaque-forte);
+  border-color: var(--cor-destaque-forte);
+  color: var(--cor-destaque-texto);
+  transform: translateY(-1px);
+}
+
+.botao--secundario {
+  border-color: var(--cor-borda);
+  background: var(--cor-vidro);
+  color: var(--cor-texto);
+  box-shadow: none;
+}
+
+.botao--secundario:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--cor-borda-forte);
+  color: var(--cor-texto);
+}
+
+.botao:disabled {
+  background: transparent;
+  border-color: var(--cor-borda-forte);
+  color: var(--cor-texto-desativado);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.cartao {
+  background: var(--cor-superficie);
+  border: var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: var(--espaco-5);
+}
+
+.cartao > h2 {
+  font-size: 1.25rem;
+  font-weight: var(--peso-titulo);
+  color: var(--cor-texto);
+}
+
+/* Chip em pílula (idade, saldo, estado) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-height: 40px;
+  padding: 0 14px;
+  border: var(--borda);
+  border-radius: var(--raio-total);
+  background: var(--cor-vidro);
+  color: var(--cor-texto);
+  font-size: var(--texto-s);
+  font-weight: var(--peso-forte);
+  white-space: nowrap;
+}
+
+.chip__suave {
+  color: var(--cor-texto-suave);
+  font-weight: var(--peso-medio);
+}
+
+.erro {
+  color: var(--cor-negativo);
+  font-weight: var(--peso-medio);
+}
+
+.texto-suave {
+  color: var(--cor-texto-suave);
+}
+
+.numero {
+  font-family: var(--fonte-titulos);
+  font-variant-numeric: tabular-nums;
+}
+
+.visualmente-escondido {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Animações do V4: flutuar (personagem), pulsar (aviso), girar (moeda) */
+.flutuar {
+  animation: flutuar 3s ease-in-out infinite;
+}
+
+.pulsar {
+  animation: pulsar 1.6s ease-in-out infinite;
+}
+
+.girar {
+  animation: girar 3.2s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulsar {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes girar {
+  50% {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Transições entre páginas (RouterView) */
+.pagina-enter-active,
+.pagina-leave-active {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.pagina-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.pagina-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Entrada em cascata: cada filho chega um pouco depois do anterior (--i no estilo) */
+.cascata > * {
+  animation: cascata 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes cascata {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Movimento reduzido: tudo para, menos a moeda do jogo (gira no mesmo sítio, devagar) */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.animacao-essencial) {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -12,6 +12,8 @@ export const usePlayerStore = defineStore('player', {
   }),
   getters: {
     hasCharacter: (state) => Boolean(state.playerName && state.personality && state.familyContext),
+    // Retrato da personagem (CharacterAvatar): jogador ou jogadora
+    playerPortrait: (state) => (state.playerSex === 'masculino' ? 'jogador' : 'jogadora'),
   },
   actions: {
     setCharacter({ name, sex, personality, familyContext }) {
