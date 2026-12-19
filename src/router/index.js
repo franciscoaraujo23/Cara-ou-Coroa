@@ -2,6 +2,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import { usePlayerStore } from '@/stores/player'
 import { useGameStore } from '@/stores/game'
 import InicioView from '@/views/InicioView.vue'
+import CriarView from '@/views/CriarView.vue'
 import ProvisoriaView from '@/views/ProvisoriaView.vue'
 import NaoEncontradoView from '@/views/NaoEncontradoView.vue'
 
@@ -14,7 +15,7 @@ const router = createRouter({
   },
   routes: [
     { path: '/', name: 'inicio', component: InicioView, meta: { title: 'Início' } },
-    { path: '/criar', name: 'criar', component: ProvisoriaView /* CriarView */, meta: { title: 'Criar personagem' } },
+    { path: '/criar', name: 'criar', component: CriarView, meta: { title: 'Criar personagem' } },
     {
       path: '/jogar',
       component: ProvisoriaView /* JogarView */,
