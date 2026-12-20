@@ -3,6 +3,7 @@ import { usePlayerStore } from '@/stores/player'
 import { useGameStore } from '@/stores/game'
 import InicioView from '@/views/InicioView.vue'
 import CriarView from '@/views/CriarView.vue'
+import JogarView from '@/views/JogarView.vue'
 import ProvisoriaView from '@/views/ProvisoriaView.vue'
 import NaoEncontradoView from '@/views/NaoEncontradoView.vue'
 
@@ -18,7 +19,7 @@ const router = createRouter({
     { path: '/criar', name: 'criar', component: CriarView, meta: { title: 'Criar personagem' } },
     {
       path: '/jogar',
-      component: ProvisoriaView /* JogarView */,
+      component: JogarView,
       meta: { requiresGame: true },
       // Separadores do hub (D-25) como rotas filhas, ao estilo da FICHA07.
       children: [
