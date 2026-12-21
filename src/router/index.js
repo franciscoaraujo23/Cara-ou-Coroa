@@ -4,6 +4,7 @@ import { useGameStore } from '@/stores/game'
 import InicioView from '@/views/InicioView.vue'
 import CriarView from '@/views/CriarView.vue'
 import JogarView from '@/views/JogarView.vue'
+import PainelView from '@/views/PainelView.vue'
 import ProvisoriaView from '@/views/ProvisoriaView.vue'
 import NaoEncontradoView from '@/views/NaoEncontradoView.vue'
 
@@ -24,7 +25,7 @@ const router = createRouter({
       // Separadores do hub (D-25) como rotas filhas, ao estilo da FICHA07.
       children: [
         { path: '', redirect: { name: 'painel' } },
-        { path: 'inicio', name: 'painel', component: ProvisoriaView /* PainelView */, meta: { title: 'Início' } },
+        { path: 'inicio', name: 'painel', component: PainelView, meta: { title: 'Início' } },
         { path: 'mensagens', name: 'mensagens', component: ProvisoriaView /* MensagensView */, meta: { title: 'Mensagens' } },
         { path: 'conta', name: 'conta', component: ProvisoriaView /* ContaView */, meta: { title: 'Conta' } },
       ],
