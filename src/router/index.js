@@ -5,7 +5,9 @@ import InicioView from '@/views/InicioView.vue'
 import CriarView from '@/views/CriarView.vue'
 import JogarView from '@/views/JogarView.vue'
 import PainelView from '@/views/PainelView.vue'
-import ProvisoriaView from '@/views/ProvisoriaView.vue'
+import MensagensView from '@/views/MensagensView.vue'
+import ContaView from '@/views/ContaView.vue'
+import FimView from '@/views/FimView.vue'
 import NaoEncontradoView from '@/views/NaoEncontradoView.vue'
 
 const router = createRouter({
@@ -26,11 +28,11 @@ const router = createRouter({
       children: [
         { path: '', redirect: { name: 'painel' } },
         { path: 'inicio', name: 'painel', component: PainelView, meta: { title: 'Início' } },
-        { path: 'mensagens', name: 'mensagens', component: ProvisoriaView /* MensagensView */, meta: { title: 'Mensagens' } },
-        { path: 'conta', name: 'conta', component: ProvisoriaView /* ContaView */, meta: { title: 'Conta' } },
+        { path: 'mensagens', name: 'mensagens', component: MensagensView, meta: { title: 'Mensagens' } },
+        { path: 'conta', name: 'conta', component: ContaView, meta: { title: 'Conta' } },
       ],
     },
-    { path: '/fim', name: 'fim', component: ProvisoriaView /* FimView */, meta: { title: 'Resumo', requiresEnd: true } },
+    { path: '/fim', name: 'fim', component: FimView, meta: { title: 'Resumo', requiresEnd: true } },
     { path: '/:pathMatch(.*)*', name: 'nao-encontrado', component: NaoEncontradoView, meta: { title: 'Página não encontrada' } },
   ],
 })
